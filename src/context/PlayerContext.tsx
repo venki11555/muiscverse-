@@ -930,9 +930,7 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       scheduledNextRef.current = null;
       failedVideosRef.current.clear();
       triedFallbackRef.current = false;
-      if (autoMixRef.current || (!track.streamUrl && isRawIpOrigin && !track.fallbackStreamUrl)) {
-        unlockAudioOnUserGesture();
-      }
+      unlockAudioOnUserGesture();
 
       if (customQueue && customQueue.length > 0) {
         setQueue(customQueue);
@@ -970,6 +968,16 @@ export function PlayerProvider({ children }: { children: React.ReactNode }) {
       // 3. Official YouTube IFrame Player API playback
       if (track.youtubeVideoId) {
         startYouTubeEmbed(track.youtubeVideoId, track.source || "YouTube Music", swellTrack);
+        // Safety timeout: if YouTube embed doesn't start or load after 8s (e.g. adblocker or embed restriction), attempt fallback
+        window.setTimeout(() => {
+          if (
+            playRequestIdRef.current === requestId &&
+            !activeStreamUrlRef.current &&
+            !isPlayingRef.current
+          ) {
+            void attemptAudioFallback(track, requestId);
+          }
+        }, 8000);
         return;
       }
 
