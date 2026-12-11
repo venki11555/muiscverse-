@@ -7,7 +7,11 @@ async function proxyRequest(
   context: { params: Promise<{ path: string[] }> }
 ) {
   const { path } = await context.params;
-  const origin = (process.env.MUSICVERSE_API_ORIGIN || "http://127.0.0.1:8000").replace(/\/+$/, "");
+  const origin = (
+    process.env.MUSICVERSE_API_ORIGIN ||
+    process.env.PYTHON_MUSIC_API_URL ||
+    "http://127.0.0.1:8000"
+  ).replace(/\/+$/, "");
   const targetUrl = new URL(`${origin}/api/${path.join("/")}`);
   targetUrl.search = request.nextUrl.search;
 
