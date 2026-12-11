@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#090A0D" />
+  <defs>
+    <linearGradient id="gMain" x1="12" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAFF4C" />
+      <stop offset="50%" stop-color="#26EB6B" />
+      <stop offset="100%" stop-color="#00AA6C" />
+    </linearGradient>
+    <linearGradient id="gFold" x1="24" y1="12" x2="54" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7CFF5B" />
+      <stop offset="100%" stop-color="#00C46B" />
+    </linearGradient>
+  </defs>
+  <path
+    d="M15 15.2C15 11.1 19.5 8.6 23 10.8L49.8 27.8C53 29.8 53 34.2 49.8 36.2L23 51.2C19.5 53.4 15 50.9 15 46.8V15.2Z"
+    fill="url(#gMain)"
+  />
+  <path
+    d="M23 10.8C28.2 14.1 39 19.8 43 26.2C45.2 29.7 44 34.3 40.6 36.6L33.2 41.2L49.8 36.2C53 34.2 53 29.8 49.8 27.8L23 10.8Z"
+    fill="url(#gFold)"
+  />
+  <path
+    d="M32.8 19.6C32.8 18.7 33.5 18 34.4 18.3L41 20.3C42.1 20.7 42.8 21.7 42.8 22.8V26.5C42.8 27.3 42 27.9 41.2 27.5L36.2 25.9V36.8C36.2 40.3 33.2 43.1 29.4 43.1C25.8 43.1 23 40.7 23 37.6C23 34.5 25.8 32.1 29.4 32.1C30.7 32.1 31.8 32.4 32.8 33V19.6Z"
+    fill="#090A0D"
+  />
+</svg>

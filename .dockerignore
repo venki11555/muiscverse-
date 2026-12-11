@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.*
+backend
+k8s
+.simpmusic-core-inspect
+npm-debug.log*
+tsconfig.tsbuildinfo
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore

@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: musicverse-api
+  labels:
+    app: musicverse-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: musicverse-api
+  template:
+    metadata:
+      labels:
+        app: musicverse-api
+    spec:
+      containers:
+        - name: api
+          image: musicverse-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: CORS_ORIGINS
+              value: "http://localhost:3000"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: musicverse-api
+spec:
+  selector:
+    app: musicverse-api
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+  type: ClusterIP
+---
+# Optional ingress: route /api/* from the same host as the frontend to this service.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: musicverse-api
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: musicverse.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: musicverse-api
+                port:
+                  number: 8000
